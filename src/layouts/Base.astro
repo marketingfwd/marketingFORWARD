@@ -12,7 +12,7 @@ const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/(index)?$/, ''
 const canonical = site.url + (path || '/');
 const ogImage = `${site.url}/og.png`;
 const graph = { '@context': 'https://schema.org', '@graph': [organization(ogImage), website, ...schema] };
-const gtm = import.meta.env.PUBLIC_GTM_ID;
+const gtm = { id: site.gtmId, host: new URL(site.url).hostname };
 ---
 <!doctype html>
 <html lang="en">
@@ -37,16 +37,17 @@ const gtm = import.meta.env.PUBLIC_GTM_ID;
     <link rel="apple-touch-icon" href="/favicon-192.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(graph).replace(/</g, '\\u003c')} />
-    {gtm && (
-      <script is:inline define:vars={{ gtm }}>
+    <script is:inline define:vars={{ gtm }}>
+      // Google Tag Manager runs on the live domain only, so previews stay out of the reports.
+      if (location.hostname === gtm.host) {
         window.dataLayer = window.dataLayer || [];
         window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
         const tag = document.createElement('script');
         tag.async = true;
-        tag.src = 'https://www.googletagmanager.com/gtm.js?id=' + gtm;
+        tag.src = 'https://www.googletagmanager.com/gtm.js?id=' + gtm.id;
         document.head.append(tag);
-      </script>
-    )}
+      }
+    </script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
