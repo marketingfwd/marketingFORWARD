@@ -1,0 +1,6 @@
+# Search engines and AI assistants are welcome to read and cite this site.
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://marketingfwd.com/sitemap-index.xml

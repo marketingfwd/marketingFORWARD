@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Faqs from '../components/Faqs.astro';
+import Closing from '../components/Closing.astro';
+import { breadcrumbs, faqPage, service } from '../data/schema';
+const description = 'AI phone, chat and follow-up for plumbers, HVAC companies, electricians and landscapers. Answer every lead, day or night, and book more jobs.';
+const features = [
+  ['Calls answered every time', 'An AI agent picks up when your team cannot, answers common questions, routes urgent calls and catches the leads you would have missed.'],
+  ['Chat that works nights and weekends', 'Website visitors get answers around the clock, and a live person when they need one.'],
+  ['Follow-up that never forgets', 'Email and text messages go out on their own after a call, a quote or a missed appointment.'],
+  ['Quotes and scheduling', 'Collect job details, offer times and confirm visits without phone tag.'],
+  ['Local pages and ads', 'Service pages, local content, common questions and ad copy, drafted faster with AI and checked by people.'],
+  ['Lead-to-booking reports', 'See how many leads become jobs, where they stall and what to try next.'],
+];
+const faqs = [
+  { q: 'What can AI do for a home service business?', a: 'It can answer calls and chats when your team is busy, reply to new leads right away, book appointments, send reminders and follow up on open quotes.' },
+  { q: 'Will customers still be able to talk to a person?', a: 'Yes. Calls and chats can be passed to your team, and you decide which ones should always reach a person.' },
+  { q: 'How do we get started?', a: 'Book a free AI consultation. We will look at how leads reach you today and where they get lost, then outline a 30-day kickstart.' },
+];
+---
+<Base title="AI Marketing for Home Services: Calls, Chat, Follow-Up | marketingFORWARD" description={description} schema={[service('AI for home services', description, '/ai-home-services'), breadcrumbs([['Marketing services', '/marketing-services'], ['AI for home services', '/ai-home-services']]), faqPage(faqs)]}>
+  <PageHero title="Stop losing jobs to missed calls" crumbs={[['Marketing services', '/marketing-services'], ['AI for home services', '/ai-home-services']]}>
+    <p>We set up AI agents that answer, book and follow up for home service businesses, so a plumbing, HVAC, electrical or landscaping lead gets a reply while you are still on the last job.</p>
+    <a slot="actions" class="btn hero-btn" href="/book-a-meeting">Get a free AI consultation</a>
+  </PageHero>
+  <section class="section">
+    <div class="wrap"><h2>What it takes off your plate</h2>
+      <dl>{features.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+    </div>
+  </section>
+  <Faqs faqs={faqs} />
+  <Closing heading="Find out where your leads are getting lost." text="A free 30-minute consultation on how calls, chats and forms reach you today, and what AI could pick up." />
+</Base>
+<style>
+  .hero-btn { margin-top: 32px; }
+  dl { display: grid; grid-template-columns: 1fr 1fr; gap: 0 72px; margin-top: 36px; } dl div { padding: 26px 0; border-top: 1px solid var(--line); }
+  dt { font-size: 23px; font-weight: 580; } dd { margin-top: 6px; color: var(--muted); }
+  @media (max-width: 767px) { dl { grid-template-columns: 1fr; } }
+</style>

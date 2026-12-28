@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+import { breadcrumbs } from '../data/schema';
+const topics = ['Your goals, and what is getting in the way', 'What you are doing now: website, search, ads and follow-up', 'What we would look at first, and whether we are the right fit'];
+---
+<Base title="Book a 30-Minute Marketing Meeting | marketingFORWARD" description="Pick a time for a free 30-minute meeting with marketingFORWARD. We will talk through your goals, your current marketing and what to do first." schema={[breadcrumbs([['Book a meeting', '/book-a-meeting']])]}>
+  <section class="book on-dark">
+    <div class="wrap">
+      <div class="info">
+        <h1>Book a 30&#8209;minute meeting</h1>
+        <p class="lede">Pick a time that suits you. It is free, and there is nothing to prepare.</p>
+        <h2>What we will cover</h2>
+        <ul>{topics.map((t) => <li>{t}</li>)}</ul>
+        <p class="else">Would you rather write or call? <a class="textlink" href="/contact">Send a message</a> or ring <a class="textlink" href={site.phoneHref}>{site.phone}</a>.</p>
+      </div>
+      <div class="calendar">
+        <p class="wait">Loading available times. If they do not appear, <a class="textlink" href={site.bookingWidget} target="_blank" rel="noopener">open the calendar in a new tab</a>.</p>
+        <iframe src={site.bookingWidget} title="Choose a time for your 30-minute meeting" id="DCthsvRQW9k9PgceEVk1_booking" scrolling="no"></iframe>
+      </div>
+    </div>
+  </section>
+  <p class="outside"><a class="textlink" href={site.bookingWidget} target="_blank" rel="noopener">Open the calendar in a new tab</a></p>
+  <script is:inline src="https://link.msgsndr.com/js/form_embed.js" async></script>
+</Base>
+<style>
+  .book { padding: 72px 0; background: radial-gradient(60% 80% at 0 100%, #8a1a2c 0, #5f1440 40%, transparent 80%), var(--plum-950); }
+  .wrap { display: grid; grid-template-columns: 4fr 7fr; gap: 64px; align-items: start; }
+  .info { position: sticky; top: 130px; }
+  h1 { font-size: clamp(34px, 3.8vw, 48px); } .lede { margin-top: 16px; }
+  h2 { margin-top: 36px; font-size: 20px; letter-spacing: 0; } ul { display: grid; gap: 10px; margin-top: 14px; padding-left: 20px; list-style: disc; color: var(--on-dark-muted); } li::marker { color: var(--orange); }
+  .else { margin-top: 32px; color: var(--on-dark-muted); }
+  .calendar { position: relative; min-height: 760px; border-radius: 16px; background: #fff; color: var(--ink); overflow: hidden; }
+  .calendar .textlink { color: var(--magenta); }
+  .wait { position: absolute; inset: 0 0 auto; padding: 48px 32px; text-align: center; color: var(--muted); }
+  iframe { position: relative; display: block; width: 100%; min-height: 760px; border: 0; }
+  .outside { padding: 28px 24px; text-align: center; }
+  @media (max-width: 960px) { .book { padding: 48px 0 32px; } .wrap { grid-template-columns: 1fr; gap: 36px; } .info { position: static; } .calendar { margin-inline: -12px; } }
+</style>
