@@ -90,7 +90,8 @@ const fields = [
       // The page gets shorter here, so center the message or the sticky header covers it.
       done.focus({ preventScroll: true });
       done.scrollIntoView({ block: 'center' });
-      (window as any).dataLayer?.push({ event: 'contact_form_sent' });
+      // The Tag Manager container reports this event to Google Analytics and Facebook as a lead. Skip spam caught by the trap.
+      if (!data.fax_number) (window as any).dataLayer?.push({ event: 'generate_lead' });
     } catch {
       status.textContent = `Your message was not sent. Try again, or call us at ${site.phone}.`;
     } finally {
