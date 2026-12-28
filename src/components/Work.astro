@@ -40,5 +40,7 @@ const shots = import.meta.glob<{ default: ImageMetadata }>('../assets/clients/*.
   h3 { grid-column: 1 / -1; font-size: 23px; } p { color: var(--on-dark-muted); font-size: 16px; line-height: 1.45; }
   .visit { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--peach); white-space: nowrap; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  /* Wide cards crop the screenshot, so show its headline rather than its menu. */
+  @media (min-width: 961px) { .wide .shot img { object-position: center 62%; } }
   @media (max-width: 960px) { .work { padding: 0 12px 72px; } .panel { padding: 56px 0; } .panel .wrap { width: calc(100% - 32px); } .grid { grid-template-columns: 1fr; margin-top: 36px; } .wide { grid-column: auto; } .shot { height: auto; aspect-ratio: 16 / 10; } }
 </style>
