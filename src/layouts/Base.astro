@@ -1,0 +1,74 @@
+---
+import '@fontsource-variable/hanken-grotesk';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+import { organization, website } from '../data/schema';
+
+interface Props { title: string; description: string; schema?: object[]; noindex?: boolean }
+const { title, description, schema = [], noindex = false } = Astro.props;
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/(index)?$/, '');
+const canonical = site.url + (path || '/');
+const ogImage = `${site.url}/og.png`;
+const graph = { '@context': 'https://schema.org', '@graph': [organization(ogImage), website, ...schema] };
+const gtm = import.meta.env.PUBLIC_GTM_ID;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#2a0619" />
+    <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png" />
+    <link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png" />
+    <link rel="apple-touch-icon" href="/favicon-192.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(graph).replace(/</g, '\\u003c')} />
+    {gtm && (
+      <script is:inline define:vars={{ gtm }}>
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+        const tag = document.createElement('script');
+        tag.async = true;
+        tag.src = 'https://www.googletagmanager.com/gtm.js?id=' + gtm;
+        document.head.append(tag);
+      </script>
+    )}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header />
+    <main id="main"><slot /></main>
+    <Footer />
+    <script>
+      // Remember how this visit started, so the contact form can say where a lead came from.
+      const KEY = 'mf_attribution';
+      try {
+        if (!sessionStorage.getItem(KEY)) {
+          const found: Record<string, string> = { landing_page: location.pathname };
+          const external = document.referrer && new URL(document.referrer).host !== location.host;
+          if (external) found.referrer = document.referrer;
+          new URLSearchParams(location.search).forEach((value, key) => {
+            if (/^utm_|^(gclid|fbclid|msclkid)$/.test(key)) found[key] = value;
+          });
+          sessionStorage.setItem(KEY, JSON.stringify(found));
+        }
+      } catch {
+        // Storage can be blocked. The form still works without it.
+      }
+    </script>
+  </body>
+</html>

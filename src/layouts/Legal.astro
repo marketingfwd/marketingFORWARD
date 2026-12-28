@@ -1,0 +1,11 @@
+---
+import Base from './Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { breadcrumbs } from '../data/schema';
+interface Props { title: string; date: string; description: string; path: string }
+const { title, date, description, path } = Astro.props;
+---
+<Base title={`${title} | marketingFORWARD`} description={description} schema={[breadcrumbs([[title, path]])]}>
+  <PageHero title={title} crumbs={[[title, path]]}><p>{date}</p></PageHero>
+  <section class="section"><div class="wrap"><div class="prose"><slot /></div></div></section>
+</Base>

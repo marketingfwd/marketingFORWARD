@@ -1,0 +1,101 @@
+---
+// The panel follows one lead from first search to booked job. It plays as a loop,
+// and with reduced motion every step is simply shown.
+const steps = ['Finds you', 'Likes what they see', 'Gets in touch', 'Hears back fast', 'Books the job'];
+---
+<section class="hero on-dark">
+  <svg class="drift" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="d1"><stop stop-color="#b20067" stop-opacity="0" /><stop offset="1" stop-color="#d11a6c" stop-opacity=".5" /></linearGradient>
+      <linearGradient id="d2"><stop stop-color="#fb5e00" stop-opacity="0" /><stop offset="1" stop-color="#fb5e00" stop-opacity=".42" /></linearGradient>
+    </defs>
+    <g stroke-width="40" stroke-linejoin="round">
+      <path class="a" fill="url(#d1)" d="M-60 90v430L320 305z" />
+      <path class="b" fill="url(#d2)" d="M1130 40v300l270-150z" />
+      <path class="c" fill="url(#d1)" d="M1040 470v380l340-190z" />
+      <path class="d" fill="url(#d2)" d="M60 640v170l150-85z" />
+    </g>
+  </svg>
+  <div class="wrap">
+    <h1>Marketing that moves your business forward</h1>
+    <p class="lede">marketingFORWARD is a growth marketing agency near Raleigh, NC. We plan, build and run marketing for small and mid-sized, multi-location businesses.</p>
+    <div class="actions"><a class="btn" href="/book-a-meeting">Book a 30-minute meeting</a><a class="btn quiet" href="#work">See our work</a></div>
+
+    <figure class="journey" role="img" aria-label="How a lead moves forward: a customer finds you in search, likes your website, sends a request, gets a fast reply and books the job.">
+      <div class="track"><svg viewBox="0 0 44 44"><path d="M12 8v28l24-14z" fill="#fb5e00" stroke="#fb5e00" stroke-width="7" stroke-linejoin="round" /></svg></div>
+      <div class="step s1">
+        <div class="card"><div class="search">deck builder near me</div><b>Your business</b><i style="width:92%"></i><i style="width:74%"></i><div class="faint"><i style="width:60%"></i><i style="width:84%"></i></div></div>
+        <span>{steps[0]}</span>
+      </div>
+      <div class="step s2">
+        <div class="card site"><div class="photo"></div><b>Built for your backyard</b><i style="width:88%"></i><i style="width:62%"></i><em>Get a quote</em></div>
+        <span>{steps[1]}</span>
+      </div>
+      <div class="step s3">
+        <div class="card"><b>Request a quote</b><div class="field">Dana</div><div class="field">Holly Springs</div><div class="field tall">New deck, 16 by 20</div><em>Send</em></div>
+        <span>{steps[2]}</span>
+      </div>
+      <div class="step s4">
+        <div class="card chat"><div class="in">Hi, can you quote a deck?</div><div class="out">Hi Dana! Yes. Does Tuesday at 10 work for a visit?</div><div class="in">Perfect</div></div>
+        <span>{steps[3]}</span>
+      </div>
+      <div class="step s5">
+        <div class="card cal"><b>Tuesday</b><div class="slot">9:00</div><div class="slot booked">10:00 Dana, site visit</div><div class="slot">11:00</div><div class="slot">12:00</div></div>
+        <span>{steps[4]}</span>
+      </div>
+    </figure>
+  </div>
+</section>
+<style>
+  .hero { position: relative; overflow: hidden; background: radial-gradient(60% 70% at 82% 100%, #a3260c 0, #7c0f3d 38%, transparent 76%), radial-gradient(60% 60% at 8% 0, #6b0f44 0, transparent 75%), var(--plum-950); }
+  .drift { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .drift path { animation: drift 16s ease-in-out infinite alternate; }
+  .drift .b { animation-duration: 20s; } .drift .c { animation-duration: 24s; } .drift .d { animation-duration: 13s; }
+  @keyframes drift { to { transform: translateX(46px); } }
+  .wrap { position: relative; display: flex; flex-direction: column; align-items: center; padding: 84px 0 88px; text-align: center; }
+  h1 { max-width: 860px; font-size: clamp(38px, 5.2vw, 68px); line-height: 1.05; }
+  .lede { max-width: 690px; margin-top: 20px; }
+  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 34px; }
+
+  .journey { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; width: min(1120px, 100%); margin-top: 60px; padding: 30px 26px 26px; border-radius: 20px; background: rgb(255 240 247 / .1); backdrop-filter: blur(14px); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .13); }
+  .step { display: flex; flex-direction: column; text-align: left; }
+  .step > span { margin-top: 52px; text-align: center; font-weight: 600; font-size: 16px; }
+  .card { height: 208px; padding: 14px; border-radius: 12px; background: #fff; color: var(--ink); font-size: 13px; line-height: 1.35; overflow: hidden; }
+  .card b { display: block; font-weight: 650; }
+  .card i { display: block; height: 6px; margin-top: 8px; border-radius: 4px; background: #e9dfe5; }
+  .card em { display: inline-block; margin-top: 12px; padding: 5px 12px; border-radius: 20px; background: var(--magenta); color: #fff; font-style: normal; font-weight: 600; }
+  .search { margin-bottom: 16px; padding: 7px 12px; border-radius: 20px; box-shadow: inset 0 0 0 1.5px #dccbd5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .search + b { color: var(--magenta); font-size: 15px; }
+  .faint { margin-top: 22px; opacity: .6; }
+  .photo { height: 78px; margin: -14px -14px 12px; background: linear-gradient(#ffc79a, #fb8a4a 55%, #5f1440 56%, #7d2355); }
+  .field { margin-top: 8px; padding: 6px 10px; border-radius: 6px; background: var(--mist); }
+  .field.tall { height: 46px; }
+  .chat { display: flex; flex-direction: column; gap: 8px; }
+  .in, .out { max-width: 88%; padding: 8px 11px; border-radius: 12px; }
+  .in { background: var(--mist); } .out { align-self: flex-end; background: var(--magenta); color: #fff; }
+  .slot { margin-top: 7px; padding: 6px 9px; border-radius: 6px; background: var(--mist); color: var(--muted); }
+  .booked { padding-block: 11px; background: var(--orange); color: var(--ink); font-weight: 650; }
+
+  .track { position: absolute; left: calc(10% + 10px); right: calc(10% + 10px); top: 263px; height: 3px; border-radius: 3px; background: rgb(255 255 255 / .24); }
+  .track svg { position: absolute; left: 100%; top: 50%; width: 38px; height: 38px; translate: -50% -50%; animation: travel 11s var(--ease) infinite; }
+  .step { animation: 11s var(--ease) infinite; }
+  .s2 { animation-name: s2; } .s3 { animation-name: s3; } .s4 { animation-name: s4; } .s5 { animation-name: s5; }
+  @keyframes travel { 0%, 10% { left: 0; } 20%, 28% { left: 25%; } 38%, 46% { left: 50%; } 56%, 64% { left: 75%; } 74%, 97% { left: 100%; opacity: 1; } 99% { left: 100%; opacity: 0; } 100% { left: 0; opacity: 0; } }
+  @keyframes s2 { 0%, 14% { opacity: .3; } 20%, 97% { opacity: 1; } 100% { opacity: .3; } }
+  @keyframes s3 { 0%, 32% { opacity: .3; } 38%, 97% { opacity: 1; } 100% { opacity: .3; } }
+  @keyframes s4 { 0%, 50% { opacity: .3; } 56%, 97% { opacity: 1; } 100% { opacity: .3; } }
+  @keyframes s5 { 0%, 68% { opacity: .3; } 74%, 97% { opacity: 1; } 100% { opacity: .3; } }
+
+  @media (max-width: 860px) {
+    .wrap { padding: 56px 0; }
+    .journey { grid-template-columns: 1fr; gap: 12px; margin-top: 44px; padding: 18px 18px 18px 58px; }
+    .step { flex-direction: column-reverse; }
+    .step > span { margin: 0 0 8px; text-align: left; }
+    .card { height: auto; min-height: 0; padding: 14px; }
+    .faint, .s3 .field.tall, .s5 .slot:last-child, .site i { display: none; }
+    .photo { height: 56px; }
+    .track { left: 28px; right: auto; top: 30px; bottom: 90px; width: 3px; height: auto; }
+    .track svg { left: 50%; top: 100%; rotate: 90deg; animation-name: down; }
+    @keyframes down { 0%, 10% { top: 0; } 20%, 28% { top: 25%; } 38%, 46% { top: 50%; } 56%, 64% { top: 75%; } 74%, 97% { top: 100%; opacity: 1; } 99% { top: 100%; opacity: 0; } 100% { top: 0; opacity: 0; } }
+  }
+</style>

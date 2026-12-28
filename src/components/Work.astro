@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets';
+import { clients } from '../data/site';
+const shots = import.meta.glob<{ default: ImageMetadata }>('../assets/clients/*.jpg', { eager: true });
+---
+<section class="work" id="work" aria-labelledby="work-title">
+  <div class="panel on-dark">
+    <div class="wrap">
+      <h2 id="work-title">Different industries. Same job: win the next customer.</h2>
+      <p class="lede">A few of the businesses we work with. Each site opens in a new tab.</p>
+      <ul class="grid">
+        {clients.map((c) => {
+          const shot = shots[`../assets/clients/${c.slug}.jpg`]?.default;
+          return (
+            <li class:list={{ wide: c.wide }}>
+              <a href={c.href} target="_blank" rel="noopener">
+                <div class="shot">{shot && <Image src={shot} alt={`${c.name} website home page`} widths={[400, 640, 900, 1280]} sizes={c.wide ? '(max-width: 960px) 92vw, 830px' : '(max-width: 960px) 92vw, 410px'} />}</div>
+                <div class="text"><h3>{c.name}</h3><p>{c.industry}<br />{c.place}</p>
+                  <span class="visit">Visit site<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 10l6-6M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg><span class="sr"> (opens in a new tab)</span></span>
+                </div>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </div>
+</section>
+<style>
+  .work { padding: 0 24px 112px; scroll-margin-top: 90px; }
+  .panel { padding: 88px 0; border-radius: 20px; background: radial-gradient(50% 40% at 100% 0, #8a0d45 0, transparent 100%), var(--plum-900); }
+  h2, .lede { text-align: center; } .lede { margin-top: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 60px; }
+  .wide { grid-column: span 2; }
+  li a { display: flex; flex-direction: column; height: 100%; border-radius: 12px; background: var(--plum-700); text-decoration: none; transition: box-shadow .4s var(--ease); }
+  li a:hover { box-shadow: 0 0 0 6px var(--orange); }
+  .shot { height: 268px; margin: 8px 8px 0; border-radius: 8px; overflow: hidden; background: var(--plum-950); }
+  .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .text { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 4px 16px; padding: 20px 24px 24px; }
+  h3 { grid-column: 1 / -1; font-size: 23px; } p { color: var(--on-dark-muted); font-size: 16px; line-height: 1.45; }
+  .visit { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--peach); white-space: nowrap; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  /* Wide cards crop the screenshot, so show its headline rather than its menu. */
+  @media (min-width: 961px) { .wide .shot img { object-position: center 62%; } }
+  @media (max-width: 960px) { .work { padding: 0 12px 72px; } .panel { padding: 56px 0; } .panel .wrap { width: calc(100% - 32px); } .grid { grid-template-columns: 1fr; margin-top: 36px; } .wide { grid-column: auto; } .shot { height: auto; aspect-ratio: 16 / 10; } }
+</style>

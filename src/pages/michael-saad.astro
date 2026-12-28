@@ -1,0 +1,65 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Faqs from '../components/Faqs.astro';
+import Closing from '../components/Closing.astro';
+import photo from '../assets/michael-saad.png';
+import hockey from '../assets/girls-hockey.jpg';
+import { site, homeFaqs } from '../data/site';
+import { breadcrumbs, faqPage, michael, service } from '../data/schema';
+const description = 'Michael Saad is a fractional CMO and founder of marketingFORWARD, with 25+ years in performance marketing and demand generation. Based near Raleigh, NC.';
+const results = [
+  ['300%', 'growth in e-commerce revenue for a technology company, across its digital channels'],
+  ['$100M', 'annual marketing budget managed, with better conversion rates on a high-traffic website'],
+  ['3 to 15', 'practices as healthcare clients grew, with patient acquisition up 30% year over year'],
+  ['65%', 'increase in organic traffic for an automotive e-commerce business'],
+  ['5M+', 'monthly unique visitors reached in under a year by the sports ad network he founded and later exited'],
+];
+const faqs = [
+  homeFaqs[3],
+  { q: 'When does a company need a fractional CMO?', a: 'Usually when marketing spend is growing but nobody senior owns the plan. Common signs are several vendors with no shared goal, a capable team without direction, or an owner still making every marketing decision.' },
+  { q: 'What does a fractional CMO do?', a: 'Sets marketing strategy, decides where the budget goes, manages the team and outside vendors, and reports to leadership on results.' },
+];
+---
+<Base title="Michael Saad, Fractional CMO near Raleigh, NC | marketingFORWARD" description={description} schema={[michael(site.url + photo.src), service('Fractional CMO', 'Part-time chief marketing officer leadership for growing companies.', '/michael-saad'), breadcrumbs([['Fractional CMO', '/michael-saad']]), faqPage(faqs)]}>
+  <PageHero title="Michael Saad, fractional CMO" crumbs={[['Fractional CMO', '/michael-saad']]}>
+    <p>Senior marketing leadership, part time. Michael sets the strategy, makes the budget work harder and leads the team that carries it out, without the cost of a full-time executive.</p>
+    <a slot="actions" class="btn hero-btn" href="/book-a-meeting">Book time with Michael</a>
+  </PageHero>
+  <section class="section">
+    <div class="wrap bio">
+      <Image src={photo} alt="Michael Saad" width={400} />
+      <div>
+        <h2>More than 25 years of making marketing pay off</h2>
+        <p>Michael founded marketingFORWARD to help companies grow through strategy grounded in data. His background is in performance marketing, digital marketing and demand generation.</p>
+        <p>He has led marketing in home services, automotive, retail, sports, education, healthcare and technology, for companies ranging from national brands to local operators opening their second location.</p>
+      </div>
+    </div>
+  </section>
+  <section class="results on-dark">
+    <div class="wrap"><h2>Results from his career</h2>
+      <dl>{results.map(([n, t]) => <div><dt>{n}</dt><dd>{t}</dd></div>)}</dl>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap bio flip">
+      <div>
+        <h2>Off the clock, he is usually at the rink</h2>
+        <p>Michael is a husband, a father of three and an advocate for girls’ and women’s hockey. He helped grow a Raleigh-area girls’ program from one team to 15, founded Hockey Tempest to take players to international competition, and coaches young athletes.</p>
+      </div>
+      <Image src={hockey} alt="A girls’ hockey team gathered around their coach at the bench" width={900} />
+    </div>
+  </section>
+  <Faqs faqs={faqs} heading="About fractional CMOs" />
+  <Closing />
+</Base>
+<style>
+  .hero-btn { margin-top: 32px; }
+  .bio { display: grid; grid-template-columns: 360px 1fr; gap: 80px; align-items: center; } .flip { grid-template-columns: 1fr 1fr; }
+  img { width: 100%; border-radius: 20px; } .bio p { margin-top: 16px; color: var(--muted); font-size: 19px; }
+  .results { padding: 96px 0; } dl { margin-top: 36px; }
+  dl div { display: grid; grid-template-columns: 4fr 7fr; align-items: center; gap: 8px 40px; padding: 22px 0; border-top: 1px solid var(--plum-700); }
+  dt { font-size: clamp(40px, 5vw, 64px); line-height: 1; letter-spacing: -.03em; font-weight: 560; } dd { font-size: 20px; color: var(--on-dark-muted); }
+  @media (max-width: 900px) { .bio, .flip { grid-template-columns: 1fr; gap: 32px; } .bio > img:first-child { max-width: 280px; } dl div { grid-template-columns: 1fr; } .results { padding: 64px 0; } }
+</style>

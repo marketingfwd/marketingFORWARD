@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Founder from '../components/Founder.astro';
+import Work from '../components/Work.astro';
+import Closing from '../components/Closing.astro';
+import { breadcrumbs } from '../data/schema';
+const values = [
+  ['Start with the numbers', 'We look at where your leads and sales come from today before we recommend anything.'],
+  ['Work as part of your team', 'You know your customers. We know marketing. The best plans come from both.'],
+  ['Be judged on performance', 'We tie the work to leads, bookings and revenue, and change course when the results say so.'],
+  ['Say when it is not us', 'If another firm suits you better, we will tell you and point you to one.'],
+];
+---
+<Base title="About marketingFORWARD | Growth Marketing near Raleigh, NC" description="marketingFORWARD gives small and mid-sized, multi-location businesses the insight and marketing services to grow. Based in Holly Springs, NC." schema={[breadcrumbs([['About', '/about-us']])]}>
+  <PageHero title="Experienced marketing for companies on the way up" crumbs={[['About', '/about-us']]}>
+    <p>marketingFORWARD gives small and mid-sized, multi-location businesses the insight and marketing services to grow. We are based in Holly Springs, North Carolina, and work with clients across the country.</p>
+  </PageHero>
+  <section class="section">
+    <div class="wrap">
+      <h2>Our mission is to give businesses the tools, strategy and insight they need to grow.</h2>
+      <div class="grid">{values.map(([t, d]) => <article><h3>{t}</h3><p>{d}</p></article>)}</div>
+    </div>
+  </section>
+  <Founder />
+  <Work />
+  <Closing />
+</Base>
+<style>
+  .section { padding-bottom: 32px; }
+  h2 { max-width: 780px; } .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 44px 72px; margin-top: 52px; } h3 { font-size: 23px; } p { color: var(--muted); } article p { margin-top: 6px; max-width: 52ch; }
+  @media (max-width: 767px) { .grid { grid-template-columns: 1fr; gap: 28px; margin-top: 34px; } }
+</style>

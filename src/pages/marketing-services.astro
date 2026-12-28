@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Faqs from '../components/Faqs.astro';
+import Closing from '../components/Closing.astro';
+import { services } from '../data/services';
+import { homeFaqs } from '../data/site';
+import { breadcrumbs, service } from '../data/schema';
+const description = 'SEO, paid media, websites, CRM and automation, content, email, social and fractional CMO services, on retainer or by the project, for growing businesses.';
+const list = [
+  ...services.map((s) => [s.name, s.short, `/services/${s.slug}`]),
+  ['AI for home services', 'AI agents that answer calls, chats and forms around the clock, then book and follow up.', '/ai-home-services'],
+  ['Fractional CMO', 'Part-time senior leadership to set direction, budget and priorities.', '/michael-saad'],
+  ['Data analytics and reporting', 'Numbers from every channel in one place, with a plain explanation of what they mean and what to change.', '/contact'],
+];
+---
+<Base title="Marketing Services: SEO, Ads, Websites and CRM | marketingFORWARD" description={description} schema={[breadcrumbs([['Marketing services', '/marketing-services']]), ...list.slice(0, 7).map(([n, d, h]) => service(n, d, h))]}>
+  <PageHero title="Marketing services for growing businesses" crumbs={[['Marketing services', '/marketing-services']]}>
+    <p>marketingFORWARD handles strategy, SEO, paid media, websites, CRM and automation, content, email and social. Use us for one project or as your ongoing marketing team.</p>
+  </PageHero>
+  <section class="section">
+    <div class="wrap">
+      <ul class="list">{list.map(([n, d, h]) => <li><a href={h}><h2>{n}</h2><p>{d}</p><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4v12l9-6z" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round" /></svg></a></li>)}</ul>
+    </div>
+  </section>
+  <section class="modes">
+    <div class="wrap">
+      <article id="retained"><h2>Retained marketing</h2><p>Continuous strategic support: planning, execution and optimization from a team that knows your business.</p>
+        <ul><li>Strategic guidance and monthly strategy sessions</li><li>A full range of marketing skills without the cost of an in-house team</li><li>Insight from your data, and adjustments before problems grow</li><li>Room to scale up or down as you need</li></ul></article>
+      <article id="projects"><h2>Project-based marketing</h2><p>Targeted help for one specific need, with a clear scope from the start.</p>
+        <ul><li>Website design and development</li><li>CRM setup, integration and automation</li><li>SEO overhauls and content programs</li><li>Campaign launches across search, social and display</li></ul></article>
+    </div>
+  </section>
+  <Faqs faqs={homeFaqs.slice(2, 5)} />
+  <Closing />
+</Base>
+<style>
+  .list a { display: grid; grid-template-columns: 5fr 6fr 24px; align-items: center; gap: 8px 40px; padding: 28px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+  .list li:first-child a { padding-top: 0; }
+  .list h2 { font-size: 27px; } .list p { color: var(--muted); } .list svg { color: var(--line); transition: color .3s; }
+  .list a:hover h2 { color: var(--magenta); } .list a:hover svg { color: var(--orange); }
+  .modes { padding-bottom: 112px; } .modes .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+  .modes article { padding-top: 26px; border-top: 3px solid var(--orange); scroll-margin-top: 100px; } .modes h2 { font-size: 28px; } .modes p { margin-top: 10px; color: var(--muted); }
+  .modes ul { display: grid; gap: 10px; margin-top: 20px; padding-left: 20px; list-style: disc; } .modes li::marker { color: var(--orange); }
+  @media (max-width: 767px) { .list a { grid-template-columns: 1fr; } .list svg { display: none; } .list h2 { font-size: 23px; } .modes { padding-bottom: 68px; } .modes .wrap { grid-template-columns: 1fr; gap: 40px; } }
+</style>

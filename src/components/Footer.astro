@@ -1,0 +1,61 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+import { services } from '../data/services';
+import { site } from '../data/site';
+const company = [['Our work', '/#work'], ['About', '/about-us'], ['Fractional CMO', '/michael-saad'], ['Book a meeting', '/book-a-meeting'], ['Contact', '/contact']];
+---
+<footer>
+  <div class="main">
+    <div class="wrap grid">
+      <div class="brand">
+        <Image src={logo} alt="marketingFORWARD" width={640} />
+        <p>Growth marketing for small and mid-sized, multi-location businesses.</p>
+        <address>
+          <a href={site.phoneHref}>{site.phone}</a>
+          <span>{site.city}, {site.region} {site.postalCode}</span>
+          <span>{site.hours}</span>
+        </address>
+      </div>
+      <nav aria-label="Services">
+        <h2>Services</h2>
+        <ul>
+          {services.map((s) => <li><a href={`/services/${s.slug}`}>{s.name}</a></li>)}
+          <li><a href="/ai-home-services">AI for home services</a></li>
+          <li><a href="/marketing-services">All services</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Company">
+        <h2>Company</h2>
+        <ul>{company.map(([t, h]) => <li><a href={h}>{t}</a></li>)}</ul>
+      </nav>
+      <nav aria-label="Social media">
+        <h2>Follow us</h2>
+        <ul>{site.social.map((s) => <li><a href={s.href} target="_blank" rel="noopener">{s.name}</a></li>)}</ul>
+      </nav>
+    </div>
+  </div>
+  <div class="legal on-dark">
+    <div class="wrap">
+      <p>© {new Date().getFullYear()} {site.legalName}</p>
+      <ul><li><a href="/privacy">Privacy policy</a></li><li><a href="/terms-of-service">Terms of service</a></li></ul>
+    </div>
+  </div>
+</footer>
+<style>
+  .main { background: var(--mist); padding: 80px 0; }
+  .grid { display: grid; grid-template-columns: 5fr 3fr 2fr 2fr; gap: 48px 32px; }
+  .brand :global(img) { width: 320px; }
+  .brand p { max-width: 330px; margin-top: 22px; font-size: 21px; line-height: 1.35; }
+  address { display: grid; gap: 4px; margin-top: 22px; font-style: normal; color: var(--muted); }
+  address a { color: var(--ink); font-weight: 600; text-decoration: none; }
+  h2 { font-size: 17px; line-height: 24px; letter-spacing: 0; font-weight: 600; }
+  .main ul { display: grid; gap: 12px; margin-top: 18px; }
+  .main ul a { color: var(--muted); text-decoration: none; }
+  .main a:hover { color: var(--magenta); text-decoration: underline; text-underline-offset: 4px; }
+  .legal { padding: 28px 0; font-size: 15px; color: var(--on-dark-muted); }
+  .legal .wrap { display: flex; justify-content: space-between; gap: 16px 32px; flex-wrap: wrap; }
+  .legal ul { display: flex; gap: 24px; }
+  @media (max-width: 960px) { .grid { grid-template-columns: 1fr 1fr; } .brand { grid-column: 1 / -1; } }
+  @media (max-width: 600px) { .main { padding: 56px 0; } .brand :global(img) { width: 260px; } }
+</style>
