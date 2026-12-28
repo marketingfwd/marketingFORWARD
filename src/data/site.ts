@@ -9,6 +9,7 @@ export const site = {
   postalCode: '27540',
   hours: 'Monday to Friday, 8:00 am to 5:00 pm ET',
   bookingWidget: 'https://api.leadconnectorhq.com/widget/booking/DCthsvRQW9k9PgceEVk1',
+  gtmId: 'GTM-TGJV9B6Z',
   description:
     'marketingFORWARD is a growth marketing agency near Raleigh, NC. We plan, build and run marketing for small and mid-sized, multi-location businesses.',
   social: [

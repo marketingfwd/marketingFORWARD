@@ -26,7 +26,6 @@ npm test           # contact form tests
 | Name | Where | What it does |
 | --- | --- | --- |
 | `CONTACT_WEBHOOK_URL` | Worker secret: `npx wrangler secret put CONTACT_WEBHOOK_URL` | Receives contact form leads as JSON. Without it the form tells visitors to call. |
-| `PUBLIC_GTM_ID` | Build variable | Optional Google Tag Manager container. |
 
 For local form testing, put `CONTACT_WEBHOOK_URL=...` in `.dev.vars`, which is not committed.
 
