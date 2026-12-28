@@ -29,7 +29,6 @@ export function parseLead(data, now = new Date()) {
   return {
     lead: {
       ...lead,
-      name: `${lead.first_name} ${lead.last_name}`,
       sms_consent: data.sms_consent === true ? 'yes' : 'no',
       source: 'marketingfwd.com contact form',
       page: text(data.page, 300),
