@@ -10,6 +10,8 @@
     "not_found_handling": "404-page",
     "run_worker_first": ["/api/*"]
   },
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // Lets Cloudflare build a preview for each pull request. Previews have no webhook secret, so their contact form sends nothing.
+  "previews": {}
   // CONTACT_WEBHOOK_URL is a secret, not a var: npx wrangler secret put CONTACT_WEBHOOK_URL
 }

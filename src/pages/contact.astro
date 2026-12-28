@@ -87,7 +87,9 @@ const fields = [
       if (!response.ok) throw new Error(String(response.status));
       form.hidden = true;
       done.hidden = false;
-      done.focus();
+      // The page gets shorter here, so center the message or the sticky header covers it.
+      done.focus({ preventScroll: true });
+      done.scrollIntoView({ block: 'center' });
       (window as any).dataLayer?.push({ event: 'contact_form_sent' });
     } catch {
       status.textContent = `Your message was not sent. Try again, or call us at ${site.phone}.`;
