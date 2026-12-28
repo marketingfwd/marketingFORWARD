@@ -29,7 +29,9 @@ test('forwards a valid lead to the webhook with flat keys', async (t) => {
   const res = await worker.fetch(post(valid), env);
   assert.equal(res.status, 200);
   assert.equal(calls[0].url, env.CONTACT_WEBHOOK_URL);
-  assert.equal(calls[0].body.name, 'Dana Lee');
+  assert.equal(calls[0].body.first_name, 'Dana');
+  assert.equal(calls[0].body.last_name, 'Lee');
+  assert.equal('name' in calls[0].body, false);
   assert.equal(calls[0].body.sms_consent, 'yes');
   assert.equal(calls[0].body.utm_source, 'google');
   assert.equal('junk' in calls[0].body, false);
